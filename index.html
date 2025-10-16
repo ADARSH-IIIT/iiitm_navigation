@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IIITM GWALIOR</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer ></script>
+
+</head>
+<body>
+  <h1>IIITM GWALIOR</h1>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="🔍 Search locations (e.g -BH1,Gate,OAT)">
+  </div>
+
+  <div class="mode-selector">
+    <button data-mode="driving">🚗 Car</button>
+    <button data-mode="bicycling">🚴 Bike</button>
+    <button data-mode="walking">🚶 Walking</button>
+  </div>
+
+  <div class="card-container" id="cardContainer">
+    <!-- All Locations -->
+    <div class="card" data-name="BH1" data-lat="26.250333" data-lng="78.169254">BH1</div>
+    <div class="card" data-name="BH2" data-lat="26.250333" data-lng="78.169254">BH2</div>
+    <div class="card" data-name="BH3" data-lat="26.249127" data-lng="78.170043">BH3</div>
+    <div class="card" data-name="OAT" data-lat="26.246656" data-lng="78.172100">OAT</div>
+    <div class="card" data-name="Sports Complex" data-lat="26.246509" data-lng="78.172717">Sports Complex</div>
+    <div class="card" data-name="Hospital" data-lat="26.246038" data-lng="78.174371">Hospital</div>
+    <div class="card" data-name="IVH" data-lat="26.246392" data-lng="78.174581">IVH</div>
+    <div class="card" data-name="Girls Hostel" data-lat="26.247737" data-lng="78.176572">Girls Hostel</div>
+    <div class="card" data-name="Main Gate" data-lat="26.249999" data-lng="78.176340">Main Gate</div>
+    <div class="card" data-name="Flagpost" data-lat="26.249503" data-lng="78.174279">Flagpost</div>
+    <div class="card" data-name="Admin Block Auditorium Offices" data-lat="26.249730" data-lng="78.174028">Admin Block / Auditorium / Offices</div>
+    <div class="card" data-name="LT1" data-lat="26.249945" data-lng="78.173041">LT1</div>
+    <div class="card" data-name="LT2" data-lat="26.251362" data-lng="78.172572">LT2</div>
+    <div class="card" data-name="Nescafe" data-lat="26.251760" data-lng="78.173047">Nescafe</div>
+    <div class="card" data-name="Football Ground" data-lat="26.250394" data-lng="78.174546">Football Ground</div>
+    <div class="card" data-name="Convention Center" data-lat="26.248400" data-lng="78.173611">Convention Center</div>
+    <div class="card" data-name="LRC" data-lat="26.249115" data-lng="78.172460">LRC</div>
+    <div class="card" data-name="Cafe LRC" data-lat="26.249631" data-lng="78.172351">Cafe LRC</div>
+    <div class="card" data-name="Power House" data-lat="26.249936" data-lng="78.171520">Power House</div>
+    <div class="card" data-name="Volleyball Ground" data-lat="26.250271" data-lng="78.170714">Volleyball Ground</div>
+    <div class="card" data-name="Cricket Ground" data-lat="26.248592" data-lng="78.171312">Cricket Ground</div>
+    <div class="card" data-name="MDP Center" data-lat="26.249089" data-lng="78.176877">MDP Center</div>
+  </div>
+
+  <footer>Made with ❤️ for your campus</footer>
+
+  <!-- 🌙 Modal -->
+  <div class="modal" id="modeModal">
+    <div class="modal-content">
+      <h1 id="modalPlace">Location</h1>
+      <h2>Select a mode</h2>
+      <div class="modal-buttons">
+        <button class="car" data-mode="driving">🚗 Car</button>
+        <button class="bike" data-mode="bicycling">🚴 Bike</button>
+        <button class="walk" data-mode="walking">🚶 Walking</button>
+      </div>
+    </div>
+  </div>
+
+ </body>
+</html>

@@ -1,0 +1,174 @@
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f7f9fc;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .search-container {
+      margin-top: 10px;
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 10px 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .search-container input:focus {
+      border-color: #0078ff;
+      box-shadow: 0 0 5px rgba(0, 120, 255, 0.3);
+    }
+
+    .mode-selector {
+      margin: 15px 0;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .mode-selector button {
+      padding: 10px 20px;
+      border: none;
+      background: #e0e0e0;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .mode-selector button.active {
+      background: #0078ff;
+      color: white;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      width: 100%;
+      max-width: 900px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      text-align: center;
+      transition: 0.3s;
+
+       -webkit-tap-highlight-color: transparent; /* iOS Safari */
+  -webkit-touch-callout: none;
+  user-select: none;
+
+
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      
+    }
+
+
+
+
+    footer {
+      margin-top: 40px;
+      color: #777;
+      font-size: 14px;
+    }
+
+    /* 🌙 Modal Styling */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      width: 85%;
+      max-width: 360px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+      animation: fadeIn 0.3s ease;
+      margin: 20px;
+    }
+
+    .modal-content h1 {
+      font-size: 22px;
+      color: #0078ff;
+      margin-bottom: 5px;
+    }
+
+    .modal-content h2 {
+      font-size: 18px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-buttons button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .modal-buttons button:hover {
+      transform: scale(1.05);
+    }
+
+    .car { background: #0078ff; color: white; }
+    .bike { background: #00b894; color: white; }
+    .walk { background: #f39c12; color: white; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
