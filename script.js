@@ -1,16 +1,20 @@
 let selectedMode = null;
 let pendingCard = null;
-let currentLocation = null; // 🔹 Cache user's location
+let currentLocation = null;
 
+// DOM Elements
 const modeButtons = document.querySelectorAll(".mode-selector button");
 const modalButtons = document.querySelectorAll(".modal-buttons button");
 const modal = document.getElementById("modeModal");
 const modalPlace = document.getElementById("modalPlace");
 const cards = document.querySelectorAll(".card");
+const searchInput = document.getElementById("searchInput");
+const loader = document.getElementById("loaderOverlay"); // 🔹 New loader element
 
 // 🌍 Try to get location once when page loads (cache it)
 function initLocation() {
   if (navigator.geolocation) {
+    showLoader("Accessing your location...");
     navigator.geolocation.getCurrentPosition(
       pos => {
         currentLocation = {
@@ -18,11 +22,13 @@ function initLocation() {
           lng: pos.coords.longitude
         };
         console.log("✅ Location cached:", currentLocation);
+        hideLoader();
       },
       err => {
         console.warn("⚠️ Initial location fetch failed:", err);
+        hideLoader();
       },
-      { enableHighAccuracy: true, timeout: 8000 }
+      { enableHighAccuracy: false, timeout: 5000, maximumAge: 300000 }
     );
   }
 }
@@ -41,18 +47,32 @@ function navigateTo(card) {
     // ✅ Use cached instantly
     openMaps(currentLocation.lat, currentLocation.lng);
   } else {
-    // 🕒 Fetch fresh if not available yet
+    showLoader("Getting your current position...");
     navigator.geolocation.getCurrentPosition(
       pos => {
         currentLocation = {
           lat: pos.coords.latitude,
           lng: pos.coords.longitude
         };
+        hideLoader();
         openMaps(currentLocation.lat, currentLocation.lng);
       },
-      () => alert("Unable to fetch your location. Please enable location access.")
+      () => {
+        hideLoader();
+        alert("Unable to fetch your location. Please enable location access.");
+      },
+      { enableHighAccuracy: false, timeout: 5000 }
     );
   }
+}
+
+// 🧭 Show/hide loader
+function showLoader(message = "Loading...") {
+  loader.querySelector("p").textContent = message;
+  loader.style.display = "flex";
+}
+function hideLoader() {
+  loader.style.display = "none";
 }
 
 // 🎛 Header mode buttons
@@ -101,7 +121,6 @@ modal.addEventListener("click", e => {
 });
 
 // 🔍 Search filter
-const searchInput = document.getElementById("searchInput");
 searchInput.addEventListener("input", () => {
   const query = searchInput.value.toLowerCase();
   cards.forEach(card => {
@@ -112,6 +131,3 @@ searchInput.addEventListener("input", () => {
 
 // ✅ Initialize location early (preload cache)
 window.addEventListener("load", initLocation);
-
-// 🔄 Optional: refresh location every 5 min for accuracy
-// setInterval(initLocation, 300000);
