@@ -120,6 +120,8 @@ modal.addEventListener("click", e => {
   }
 });
 
+
+
 // 🔍 Search filter
 searchInput.addEventListener("input", () => {
   const query = searchInput.value.toLowerCase();
